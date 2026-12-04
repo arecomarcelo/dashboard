@@ -9,4 +9,16 @@ bash "$REPO_DIR/scripts/claude-sync-push.sh"
 # Adicionar memórias ao stage do commit atual
 git add "$REPO_DIR/.claude/memory/" 2>/dev/null || true
 
+# Bit de execução: na Note Oficial os projetos ficam em /media (disco sem permissões Unix,
+# core.fileMode=false), e todo arquivo novo entra no Git como 100644.
+# Todo arquivo com shebang (#!) que estiver no stage como 100644 passa a 100755.
+git diff --cached --name-only -z --diff-filter=AM | while IFS= read -r -d '' arq; do
+    [ "$(git ls-files -s -- "$arq" | cut -d' ' -f1)" = "100644" ] || continue
+    inicio=$(git cat-file blob ":$arq" 2>/dev/null | head -c2 | tr -d '\0') || true
+    if [ "$inicio" = '#!' ]; then
+        git update-index --chmod=+x -- "$arq"
+        echo "🔧 pre-commit: $arq marcado como executável (100755)"
+    fi
+done
+
 exit 0

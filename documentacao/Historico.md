@@ -4559,3 +4559,14 @@ Realizado em Note_Casa via Claude Code.
 - ⚙️ **Solução:** labels removidos do `stack.yml`; rede `traefik_public` mantida e documentada (é usada pelo health check do monitor-oficial). Entra em produção no próximo deploy.
 - 📂 **Arquivos:** `stack.yml`, `documentacao/Ajustes.md`, `documentacao/Historico.md`.
 - 🖥️ Realizado em Note_Oficial via Claude Code.
+
+## 📅 04/12/2026
+
+### 09:02 — Bit de execução dos scripts
+
+- 🎯 Pedido: proteger os scripts contra a perda da permissão de execução (na Note Oficial o projeto fica em `/media`, disco que não guarda essa permissão).
+- ✅ 4 arquivo(s) com `#!` estavam gravados como não executáveis e passaram a executáveis (`100755`). Só o modo mudou; o conteúdo continua igual.
+- 🔧 O `.githooks/pre-commit` agora confere, a cada commit, os arquivos novos ou alterados: quem começa com `#!` e está como não executável passa a executável, com um aviso no terminal.
+- 📁 **Arquivos:** `.githooks/pre-commit` (conteúdo), `diagnostico_fotos.sh`, `fix_css_braces.py`, `formata.py`, `manage.py` (modo), `documentacao/Historico.md`.
+
+*Realizado em Note Oficial via Claude Code.*
