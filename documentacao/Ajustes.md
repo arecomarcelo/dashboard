@@ -407,3 +407,9 @@ Realizado em Note_Oficial via Claude Code.
 - `requirements.txt`: Django 5.2.7 → 5.2.20, mesma série; corrige a injeção de SQL em lookups `range`/`in` com `%` (CVE-2026-132092) e as demais falhas da 5.2 até esta versão. Nenhuma outra biblioteca mudou (todas já fixadas com `==`).
 - Validação em ambiente temporário com as versões da imagem e banco descartável: `pip check`, `manage.py check`, `makemigrations --check` sem mudanças, 14 testes OK antes e depois, página inicial do Streamlit sem exceção, sem avisos de descontinuação.
 - Realizado em Note Oficial via Claude Code.
+
+### **12:42 - Commit — Correções de segurança das bibliotecas (auditoria de 16/12/2026)**
+- Skill com-manutencao-stack, Ondas 1 e 2 autorizadas pelo usuário (inclui trocas de versão principal). `requirements.txt`: anyio==4.14.2, black==26.10.1, certifi==2026.11.20, GitPython==3.2.1, h11==0.16.0, idna==3.22, itsdangerous==2.2.0, pathspec==1.0.4, pillow==13.0.0, protobuf==6.33.5, pyarrow==23.0.1, Pygments==2.20.0, python-dotenv==1.2.2, python-multipart==0.0.34, pytokens==0.4.1, requests==2.34.2, sqlparse==0.6.0, starlette==1.10.0, streamlit==1.66.1, tornado==6.6.2, urllib3==2.8.1, uvicorn==0.58.0, websockets==17.4. `requirements.lock` alinhado quando existe.
+- Validação em ambiente temporário com as versões da imagem e banco descartável (pgvector pg14): `pip check`, `manage.py check`, `makemigrations --check` sem mudanças e a suíte de testes inteira, iguais antes e depois.
+- Imagem anterior guardada na VPS como `rollback-20261216s`.
+- Realizado em Note Oficial via Claude Code.
