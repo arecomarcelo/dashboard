@@ -400,3 +400,10 @@ Realizado em Note_Oficial via Claude Code.
 ### **14:10 - Commit — Memória do Ranking pelo "Exibir no Ranking"**
 - `.claude/memory/`: nova memória `vendedores-exibir-ranking.md` (fonte dos vendedores do Ranking e do Resumo do Dia, sem voltar à lista fixa nem mexer no model `managed=False`) e índice `MEMORY.md` atualizado. Sem alteração de código nem deploy.
 - Realizado em Note_Oficial via Claude Code.
+
+## 16/12/2026
+
+### **09:10 - Commit — Django 5.2.20 (correção de segurança CVE-2026-132092)**
+- `requirements.txt`: Django 5.2.7 → 5.2.20, mesma série; corrige a injeção de SQL em lookups `range`/`in` com `%` (CVE-2026-132092) e as demais falhas da 5.2 até esta versão. Nenhuma outra biblioteca mudou (todas já fixadas com `==`).
+- Validação em ambiente temporário com as versões da imagem e banco descartável: `pip check`, `manage.py check`, `makemigrations --check` sem mudanças, 14 testes OK antes e depois, página inicial do Streamlit sem exceção, sem avisos de descontinuação.
+- Realizado em Note Oficial via Claude Code.

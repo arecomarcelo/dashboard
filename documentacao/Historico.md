@@ -4570,3 +4570,14 @@ Realizado em Note_Casa via Claude Code.
 - 📁 **Arquivos:** `.githooks/pre-commit` (conteúdo), `diagnostico_fotos.sh`, `fix_css_braces.py`, `formata.py`, `manage.py` (modo), `documentacao/Historico.md`.
 
 *Realizado em Note Oficial via Claude Code.*
+
+## 📅 16/12/2026
+
+### 09:10 — Django 5.2.20 (CVE-2026-132092)
+
+- 🎯 Pedido: atualizar o Django nas apps que ficaram de fora da rodada de 15/12/2026 (rpa, relatorios e dashboard). O dashboard foi o piloto.
+- 🔐 Django 5.2.7 → 5.2.20, dentro da mesma série.
+- ✅ Testado com as versões da imagem num banco descartável: 14 testes OK, checagens sem problema, página inicial sem exceção. Imagem anterior guardada na VPS como `rollback-20261216`.
+- 📁 **Arquivos:** `requirements.txt`, `documentacao/Ajustes.md`, `documentacao/Historico.md`.
+
+*Realizado em Note Oficial via Claude Code.*
