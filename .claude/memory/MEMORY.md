@@ -6,3 +6,4 @@
 - [Rotação LEGADO_DB_PASSWORD (ago/2026)](rotacao_senha_legado_ago2026.md) — postgres nativo do sga legado trocado em 05/08/2026, corrigido preventivamente (mesmo padrão do incidente do relatorios)
 - [Migração para o oficial_db (branch)](migracao_oficial_db_dashboard.md) — em produção sobre o oficial_db desde o corte da Onda 3 (08/10/2026); role dashboard_user, schema dashboard
 - [Vendedores pelo Exibir no Ranking](vendedores-exibir-ranking.md) — Ranking e Resumo do Dia leem vendas."Vendedores" WHERE "ExibirRanking" + Foto do banco desde 04/11/2026 (d5d3589)
+- [Streamlit 1.66 e st.iframe (16/12/2026)](streamlit_166_st_iframe.md) — painéis em st.iframe; iframe sem atributo height, height=0 inválido, scrolling auto; ajuste do Slideshow mede a altura desenhada

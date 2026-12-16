@@ -419,3 +419,8 @@ Realizado em Note_Oficial via Claude Code.
 - Achado no teste em navegador: desde a 1.66 o iframe não traz o atributo `height`, e o ajuste de altura dos painéis nas TVs (que o lia) parou de agir. O script agora usa a altura desenhada quando o atributo não existe, devolve `scrolling="no"` aos iframes (o `st.iframe` vem com `auto`; era o `scrolling=False` do `components.html`) e é reaplicado a cada segundo, para cada painel novo da rotação.
 - Validação: rotação completa no navegador (banco local, janela 1366×700): painéis ajustados à tela, sem barra de rolagem, sem aviso no registro; AppTest das 3 páginas sem exceção; 14 testes OK.
 - Realizado em Note Oficial via Claude Code.
+
+### **14:15 - Commit — Fechamento da sessão de 16/12/2026**
+- Memória nova `streamlit_166_st_iframe.md` (gotchas do `st.iframe` no Streamlit 1.66: sem atributo `height`, sem `height=0`, `scrolling=auto`). Sem alteração de código nem deploy.
+- Em produção na sessão: Django 5.2.20 (`2340165`), correções de segurança das bibliotecas com Streamlit 1.66.1 e Pillow 13 (`1791878`) e `st.iframe` com o ajuste de altura restaurado (`927982a`).
+- Realizado em Note Oficial via Claude Code.

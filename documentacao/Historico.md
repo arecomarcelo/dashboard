@@ -4599,3 +4599,10 @@ Realizado em Note_Casa via Claude Code.
 - 📁 **Arquivos:** `dashboard/panels.py`, `pages/01_🎬_Slideshow.py`, `documentacao/Ajustes.md`, `documentacao/Historico.md`.
 
 *Realizado em Note Oficial via Claude Code.*
+
+### 14:15 — Fechamento da sessão
+
+- 🧠 Memória nova sobre o `st.iframe` no Streamlit 1.66.
+- 📁 **Arquivos:** `documentacao/Ajustes.md`, `documentacao/Historico.md`, memória do projeto.
+
+*Realizado em Note Oficial via Claude Code.*
