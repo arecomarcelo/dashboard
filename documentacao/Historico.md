@@ -4590,3 +4590,12 @@ Realizado em Note_Casa via Claude Code.
 - 📁 **Arquivos:** `requirements.txt`, `requirements.lock`, `documentacao/Ajustes.md`, `documentacao/Historico.md`.
 
 *Realizado em Note Oficial via Claude Code.*
+
+### 13:36 — Aviso do Streamlit: components.html → st.iframe
+
+- 🎯 Pedido: corrigir o aviso `st.components.v1.html will be removed` do Streamlit 1.66.1.
+- 🛠️ 6 painéis e 2 scripts do Slideshow passam a usar `st.iframe`. O ajuste de altura nas TVs, que tinha parado de agir com a 1.66 (iframe sem atributo `height`), volta a funcionar; rolagem desligada como antes.
+- ✅ Testado no navegador com a rotação completa dos painéis.
+- 📁 **Arquivos:** `dashboard/panels.py`, `pages/01_🎬_Slideshow.py`, `documentacao/Ajustes.md`, `documentacao/Historico.md`.
+
+*Realizado em Note Oficial via Claude Code.*

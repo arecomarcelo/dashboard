@@ -413,3 +413,9 @@ Realizado em Note_Oficial via Claude Code.
 - Validação em ambiente temporário com as versões da imagem e banco descartável (pgvector pg14): `pip check`, `manage.py check`, `makemigrations --check` sem mudanças e a suíte de testes inteira, iguais antes e depois.
 - Imagem anterior guardada na VPS como `rollback-20261216s`.
 - Realizado em Note Oficial via Claude Code.
+
+### **13:36 - Commit — components.html trocado por st.iframe (aviso do Streamlit 1.66)**
+- O Streamlit 1.66.1 avisa que `st.components.v1.html` será removido e indica `st.iframe`. `dashboard/panels.py` (6 painéis) e `pages/01_🎬_Slideshow.py` (2 scripts) passam a usar `st.iframe(html, height=N)`; os scripts invisíveis usam `height=1` (o `st.iframe` não aceita 0).
+- Achado no teste em navegador: desde a 1.66 o iframe não traz o atributo `height`, e o ajuste de altura dos painéis nas TVs (que o lia) parou de agir. O script agora usa a altura desenhada quando o atributo não existe, devolve `scrolling="no"` aos iframes (o `st.iframe` vem com `auto`; era o `scrolling=False` do `components.html`) e é reaplicado a cada segundo, para cada painel novo da rotação.
+- Validação: rotação completa no navegador (banco local, janela 1366×700): painéis ajustados à tela, sem barra de rolagem, sem aviso no registro; AppTest das 3 páginas sem exceção; 14 testes OK.
+- Realizado em Note Oficial via Claude Code.

@@ -8,7 +8,6 @@ import time
 from pathlib import Path
 
 import streamlit as st
-import streamlit.components.v1 as components
 from streamlit_autorefresh import st_autorefresh
 
 import django_setup  # Configura Django ORM
@@ -40,7 +39,7 @@ st.set_page_config(
 )
 
 # Ler ação do localStorage (JavaScript → Python)
-action = components.html(
+action = st.iframe(
     """
     <script>
         const action = localStorage.getItem('slideshow_action');
@@ -52,7 +51,7 @@ action = components.html(
         }
     </script>
     """,
-    height=0,
+    height=1,
 )
 
 # Inicializar tema se não existir
@@ -505,7 +504,7 @@ st.markdown(
 )
 
 # Ajuste dinâmico de altura dos painéis para evitar sobreposição do footer em TVs
-components.html(
+st.iframe(
     """
     <script>
     (function() {
@@ -517,7 +516,15 @@ components.html(
                 var fh = footer ? footer.getBoundingClientRect().height + 12 : 110;
                 var altura = Math.floor(vh - fh);
                 win.document.querySelectorAll('iframe').forEach(function(el) {
-                    var h = parseInt(el.getAttribute('height') || 0);
+                    // st.iframe vem com scrolling="auto"; nas TVs os painéis não rolam
+                    // (era o scrolling=False do antigo components.html).
+                    if (el.getAttribute('scrolling') !== 'no') {
+                        el.setAttribute('scrolling', 'no');
+                    }
+                    // Desde o Streamlit 1.66 o iframe não traz mais o atributo height:
+                    // usa a altura desenhada quando o atributo não existe.
+                    var h = parseInt(el.getAttribute('height') || 0) ||
+                        Math.round(el.getBoundingClientRect().height);
                     if (h > 300 && parseInt(el.style.height || h) !== altura) {
                         el.style.height = altura + 'px';
                         el.style.maxHeight = altura + 'px';
@@ -526,6 +533,8 @@ components.html(
             } catch(e) {}
         }
         setTimeout(ajustarIframes, 150);
+        // Reaplica a cada segundo: cada painel novo da rotação chega sem o ajuste.
+        setInterval(ajustarIframes, 1000);
         if (!window.parent._dashboardResizeAttached) {
             window.parent._dashboardResizeAttached = true;
             window.parent.addEventListener('resize', function() {
@@ -535,7 +544,7 @@ components.html(
     })();
     </script>
     """,
-    height=0,
+    height=1,
 )
 
 # Botão de engrenagem para navegação

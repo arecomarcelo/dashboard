@@ -11,7 +11,6 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
-import streamlit.components.v1 as components
 from django.utils import timezone
 
 from dashboard.models import VendaConfiguracao, VendaProdutos, Vendas, Vendedores
@@ -458,7 +457,7 @@ def render_meta_mes(theme='dark'):
     """
 
     # Usar height adequado para evitar sobreposição com rodapé
-    components.html(html_content, height=850, scrolling=False)
+    st.iframe(html_content, height=850)
 
 
 def render_metricas_vendas(theme='dark'):
@@ -657,7 +656,7 @@ def render_metricas_vendas(theme='dark'):
         </html>
     """
 
-    components.html(html_content, height=750, scrolling=False)
+    st.iframe(html_content, height=750)
 
 
 def render_ranking_vendedores(theme='dark'):
@@ -974,7 +973,7 @@ def render_ranking_vendedores(theme='dark'):
     """
 
     # 12 vendedores em grid 6x2 = sem barra de rolagem
-    components.html(html_content, height=620, scrolling=False)
+    st.iframe(html_content, height=620)
 
 
 def render_texto(texto, titulo="", theme='dark'):
@@ -1197,7 +1196,7 @@ def render_texto(texto, titulo="", theme='dark'):
         </html>
     """
 
-    components.html(html_content, height=750, scrolling=False)
+    st.iframe(html_content, height=750)
 
 
 def render_ranking_produtos(theme='dark'):
@@ -1465,7 +1464,7 @@ def render_ranking_produtos(theme='dark'):
         </html>
     """
 
-    components.html(html_content, height=700, scrolling=False)
+    st.iframe(html_content, height=700)
 
 
 @st.cache_data(ttl=300)  # Cache de 5 minutos
@@ -1907,4 +1906,4 @@ def render_resumo_dia(theme='dark'):
         </html>
     """
 
-    components.html(html_content, height=panel_height, scrolling=False)
+    st.iframe(html_content, height=panel_height)
