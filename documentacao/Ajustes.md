@@ -424,3 +424,11 @@ Realizado em Note_Oficial via Claude Code.
 - Memória nova `streamlit_166_st_iframe.md` (gotchas do `st.iframe` no Streamlit 1.66: sem atributo `height`, sem `height=0`, `scrolling=auto`). Sem alteração de código nem deploy.
 - Em produção na sessão: Django 5.2.20 (`2340165`), correções de segurança das bibliotecas com Streamlit 1.66.1 e Pillow 13 (`1791878`) e `st.iframe` com o ajuste de altura restaurado (`927982a`).
 - Realizado em Note Oficial via Claude Code.
+
+
+## 17/12/2026
+
+### **13:21 - Commit — Banco local renomeado para `oficial_db_local`**
+- Referências ao banco local do legado atualizadas: container `sga_db_local` → `oficial_db_local`, banco `sga_multiapp` → `oficial_db`, `~/.sga_credentials` → `~/.oficial_credentials` (scripts `rodar-aplicacao.sh`/`predeploy.sh`, comentários, `.env.example`, documentação de estado atual e memórias). Registros históricos mantidos como estavam.
+- Arquivos alterados: .claude/memory/ambiente-local-banco.md, .claude/memory/migracao_oficial_db_dashboard.md, .claude/memory/projeto_dashboard_visao_geral.md, .env.example, scripts/rodar-aplicacao.sh, documentacao/Ajustes.md
+- Realizado em Note Oficial via Claude Code.
